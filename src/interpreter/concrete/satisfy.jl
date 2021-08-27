@@ -21,9 +21,7 @@ function satisfiers(interpreter::ConcreteInterpreter,
                     domain::Domain, state::GenericState,
                     terms::AbstractVector{<:Term})
     # Initialize Julog knowledge base
-    clauses = Clause[get_clauses(domain);
-                     collect(state.types);
-                     collect(state.facts)]
+    clauses = Clause[get_clauses(domain); collect(state.types); collect(state.facts)]
     # Pass in fluents and function definitions as a dictionary of functions
     funcs = merge(comp_ops, state.values, get_funcdefs(domain))
     return resolve(collect(terms), clauses; funcs=funcs, mode=:all)[2]
